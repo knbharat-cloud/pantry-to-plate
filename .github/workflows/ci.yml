@@ -69,3 +69,23 @@ jobs:
       - name: Run eval
         if: env.GOOGLE_API_KEY != ''
         run: python -m tests.eval.run_eval
+
+  terraform:
+    name: Terraform fmt & validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          # Config requires >= 1.5; CI pins one line for reproducible fmt/validate results.
+          terraform_version: "~1.9.0"
+          terraform_wrapper: false
+      - name: terraform fmt
+        run: terraform fmt -check -recursive -diff
+      - name: terraform init (no backend)
+        run: terraform init -backend=false -input=false
+      - name: terraform validate
+        run: terraform validate

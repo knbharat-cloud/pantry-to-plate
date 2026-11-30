@@ -18,6 +18,9 @@ from pantry_to_plate.tools import (  # noqa: E402
     build_grocery_list,
     estimate_cost,
     evaluate_plan,
+    find_cheaper_swaps,
+    nutrition_report,
+    place_grocery_order,
     save_meal_plan,
     save_preferences,
     search_recipes,
@@ -28,6 +31,7 @@ class Ctx:
     def __init__(self) -> None:
         self.state: dict = {}
         self.actions = SimpleNamespace(escalate=False)
+        self.invocation_id = "demo-invocation"
 
 
 def show(title: str, payload: dict) -> None:
@@ -53,8 +57,12 @@ def main() -> None:
     show("evaluate_plan (draft 2)", evaluate_plan(ctx))
     show("approve_plan (draft 2)", approve_plan(ctx))
     print("loop escalate flag:", ctx.actions.escalate)
+    show("nutrition_report (parallel analyst)", nutrition_report(ctx))
+    show("find_cheaper_swaps (parallel analyst)", find_cheaper_swaps(ctx))
     show("build_grocery_list", build_grocery_list(ctx))
     show("estimate_cost", estimate_cost(ctx))
+    # In the real agent this call is gated by human approval (require_confirmation=True).
+    show("place_grocery_order (after human approval)", place_grocery_order(ctx, "Saturday"))
 
 
 if __name__ == "__main__":

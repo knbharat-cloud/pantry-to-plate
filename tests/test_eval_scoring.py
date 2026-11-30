@@ -6,7 +6,8 @@ from tests.eval import run_eval
 KNOWN_TOOLS = {
     "save_preferences", "get_preferences", "check_pantry", "update_pantry", "search_recipes",
     "get_recipe", "save_meal_plan", "evaluate_plan", "approve_plan", "build_grocery_list",
-    "estimate_cost", "load_memory",
+    "estimate_cost", "load_memory", "preload_memory", "place_grocery_order", "list_orders",
+    "nutrition_report", "find_cheaper_swaps", "adk_request_confirmation",
 }
 
 

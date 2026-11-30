@@ -84,6 +84,8 @@ def check_state(state: dict[str, Any], check: dict[str, Any]) -> tuple[bool, str
     if "len" in check:
         ok = isinstance(value, list) and len(value) == check["len"]
         return ok, f"len({path})={len(value) if isinstance(value, list) else None}"
+    if check.get("empty"):
+        return not value, f"{path}={value!r} (want empty)"
     if check.get("truthy"):
         return bool(value), f"{path}={value!r}"
     return False, f"unknown check {check}"
@@ -129,10 +131,10 @@ async def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
     from google.adk.sessions import InMemorySessionService
     from google.genai import types
 
-    from pantry_to_plate.agent import root_agent
+    from pantry_to_plate.agent import app
 
     session_service = InMemorySessionService()
-    runner = Runner(app_name=APP_NAME, agent=root_agent, session_service=session_service,
+    runner = Runner(app=app, session_service=session_service,
                     memory_service=InMemoryMemoryService())
     user_id = f"eval-{uuid.uuid4().hex[:6]}"
     session = await session_service.create_session(app_name=APP_NAME, user_id=user_id)

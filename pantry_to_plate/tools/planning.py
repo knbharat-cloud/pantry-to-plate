@@ -7,6 +7,7 @@ from .common import (
     MEAL_PLAN_KEY,
     PAST_MEALS_KEY,
     PLAN_EVAL_KEY,
+    PLAN_REJECTIONS_KEY,
     ToolContext,
     error,
     get_pantry_from_state,
@@ -144,6 +145,12 @@ def evaluate_plan(tool_context: ToolContext) -> dict:
         list(tool_context.state.get(PAST_MEALS_KEY) or []),
     )
     tool_context.state[PLAN_EVAL_KEY] = result
+    if not result["is_valid"]:
+        # Track rejections per invocation so the router can escalate the planner's model.
+        invocation_id = getattr(tool_context, "invocation_id", None)
+        previous = tool_context.state.get(PLAN_REJECTIONS_KEY) or {}
+        count = previous.get("count", 0) + 1 if previous.get("invocation_id") == invocation_id else 1
+        tool_context.state[PLAN_REJECTIONS_KEY] = {"invocation_id": invocation_id, "count": count}
     return ok(**result)
 
 

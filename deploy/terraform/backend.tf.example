@@ -1,0 +1,19 @@
+# Remote Terraform state in Google Cloud Storage: recommended for teams, required for CI.
+#
+#   cp backend.tf.example backend.tf          # backend.tf is git-ignored
+#   terraform init -backend-config="bucket=YOUR_TF_STATE_BUCKET"
+#
+# This is a partial configuration: the bucket is supplied at init time, so no project-specific
+# values are committed. If several environments share one bucket, give each its own prefix:
+#   terraform init -backend-config="bucket=YOUR_TF_STATE_BUCKET" \
+#     -backend-config="prefix=pantry-to-plate/dev"
+#
+# Create the bucket once (versioned, uniform bucket-level access):
+#   gcloud storage buckets create gs://YOUR_TF_STATE_BUCKET --project=YOUR_PROJECT \
+#     --location=us-central1 --uniform-bucket-level-access
+#   gcloud storage buckets update gs://YOUR_TF_STATE_BUCKET --versioning
+terraform {
+  backend "gcs" {
+    prefix = "pantry-to-plate"
+  }
+}

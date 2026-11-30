@@ -23,6 +23,9 @@ PAST_MEALS_KEY = "user:past_meals"
 MEAL_PLAN_KEY = "meal_plan"
 PLAN_EVAL_KEY = "plan_evaluation"
 GROCERY_KEY = "grocery_list"
+# {"invocation_id": ..., "count": n}: critic rejections in the current run (drives routing).
+PLAN_REJECTIONS_KEY = "plan_rejections"
+ORDERS_KEY = "user:orders"
 
 DEFAULT_PREFERENCES: dict[str, Any] = {
     "allergies": [],

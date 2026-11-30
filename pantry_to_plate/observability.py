@@ -2,6 +2,12 @@
 
 * Structured JSON logs for every agent, model and tool step (with invocation id, OpenTelemetry
   trace id, latency, token usage and truncated tool args/results).
+* PII redaction (see ``pii.py``, on unless ``PII_REDACTION=false``): every log field is scrubbed
+  before it is emitted (tool args/results *before* truncation) and the JSON handler re-checks
+  each record; ``trace_before_model_scrub`` scrubs user text sent to the model; every exported
+  span goes through a redacting exporter and ADK's raw message capture in spans is switched off.
+  Counted in ``pii.redactions`` (logs), ``pii.redactions.model_input`` and
+  ``pii.redactions.spans``.
 * A tiny in-process metrics registry (counters + latency sums) exposed at ``/metrics``.
 * OpenTelemetry setup: ADK already emits spans for agent runs, LLM calls and tool calls; we
   export them to Google Cloud Trace when ``ENABLE_CLOUD_TRACE=true`` or to the console when
@@ -16,6 +22,8 @@ import threading
 import time
 from collections import defaultdict
 from typing import Any, Optional
+
+from . import pii
 
 LOGGER_NAME = "pantry_to_plate"
 _MAX_FIELD_CHARS = 500
@@ -37,6 +45,31 @@ class JsonFormatter(logging.Formatter):
         return json.dumps(payload, default=str)
 
 
+class PiiRedactingFilter(logging.Filter):
+    """Handler filter: last line of defence for records that bypass ``log_event``.
+
+    Redacts the message and structured ``fields`` of every record the JSON handler emits,
+    including records propagated from child loggers. Never drops a record.
+    """
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if not pii.redaction_enabled():
+            return True
+        try:
+            message, count = pii.redact_text(record.getMessage())
+            if count:
+                record.msg, record.args = message, None
+            fields = getattr(record, "fields", None)
+            if fields:
+                record.fields, n_fields = pii.redact_with_count(fields, stringify_unknown=True)
+                count += n_fields
+            if count:
+                METRICS.inc("pii.redactions", count)
+        except Exception:  # noqa: BLE001 - observability must never break the agent
+            pass
+        return True
+
+
 def configure_logging(level: Optional[str] = None) -> None:
     level = (level or os.getenv("LOG_LEVEL", "INFO")).upper()
     if any(getattr(h, "_pantry", False) for h in logger.handlers):
@@ -44,14 +77,26 @@ def configure_logging(level: Optional[str] = None) -> None:
         return
     handler = logging.StreamHandler(sys.stderr)
     handler.setFormatter(JsonFormatter())
+    handler.addFilter(PiiRedactingFilter())
     handler._pantry = True  # type: ignore[attr-defined]
     logger.addHandler(handler)
     logger.setLevel(level)
     logger.propagate = False
 
 
+def _scrub(value: Any) -> Any:
+    """Redacts PII in ``value`` (str or nested structure) if enabled; counts ``pii.redactions``."""
+    if not pii.redaction_enabled():
+        return value
+    redacted, count = pii.redact_with_count(value, stringify_unknown=True)
+    if count:
+        METRICS.inc("pii.redactions", count)
+    return redacted
+
+
 def _truncate(value: Any) -> Any:
-    text = value if isinstance(value, str) else json.dumps(value, default=str)
+    # Redact *before* cutting, so truncation can never leave a partial email/card behind.
+    text = _scrub(value) if isinstance(value, str) else json.dumps(_scrub(value), default=str)
     return text if len(text) <= _MAX_FIELD_CHARS else text[:_MAX_FIELD_CHARS] + "...<truncated>"
 
 
@@ -66,6 +111,9 @@ def _trace_id() -> Optional[str]:
 
 
 def log_event(event: str, **fields: Any) -> None:
+    """Emits one structured log line. Every field value is PII-redacted first (if enabled)."""
+    if fields:
+        fields = _scrub(fields)
     fields = {"event": event, "trace_id": _trace_id(), **fields}
     logger.info(event, extra={"fields": fields})
 
@@ -148,6 +196,27 @@ def trace_before_model(callback_context: Any, llm_request: Any) -> None:
               num_contents=len(getattr(llm_request, "contents", None) or []))
 
 
+def trace_before_model_scrub(callback_context: Any, llm_request: Any) -> None:
+    """before_model hook: redacts PII from user text sent to the model (copy-on-write).
+
+    Session history is never mutated (see ``pii.scrub_llm_request``). Always returns None so the
+    model call proceeds; a scrubber failure is counted and logged, never raised.
+    """
+    agent = getattr(callback_context, "agent_name", None)
+    invocation_id = getattr(callback_context, "invocation_id", None)
+    try:
+        count = pii.scrub_llm_request(llm_request)
+    except Exception as exc:  # noqa: BLE001 - observability must never break the agent
+        METRICS.inc("pii.scrub_errors")
+        log_event("pii_scrub_failed", agent=agent, invocation_id=invocation_id,
+                  error=type(exc).__name__)
+        return None
+    if count > 0:
+        METRICS.inc("pii.redactions.model_input", count)
+        log_event("pii_scrubbed", agent=agent, invocation_id=invocation_id, count=count)
+    return None
+
+
 def trace_after_model(callback_context: Any, llm_response: Any) -> None:
     key = ("model", callback_context.invocation_id, callback_context.agent_name)
     ms = _stop(key)
@@ -197,8 +266,25 @@ def trace_after_tool(tool: Any, args: dict, tool_context: Any, tool_response: An
 
 
 # --- OpenTelemetry ----------------------------------------------------------------------------
+# ADK copies full LLM requests/responses and tool args/results into span attributes unless
+# ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS is "false" (default "true");
+# OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT is the GenAI semantic-convention switch.
+_CONTENT_CAPTURE_ENV_VARS = ("ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS",
+                             "OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT")
+
+
 def setup_tracing() -> str:
-    """Configures an OpenTelemetry exporter for ADK's built-in spans. Returns the mode used."""
+    """Configures an OpenTelemetry exporter for ADK's built-in spans. Returns the mode used.
+
+    With PII redaction on (the default), raw message content is kept out of spans (an explicit
+    ``ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS`` setting still wins; this applies even when tracing is
+    "disabled" here, in case another tracer provider is active) and every exporter is wrapped in
+    ``pii.make_redacting_exporter`` so remaining attributes are scrubbed before export.
+    """
+    redacting = pii.redaction_enabled()
+    if redacting:
+        for var in _CONTENT_CAPTURE_ENV_VARS:
+            os.environ.setdefault(var, "false")
     want_cloud = os.getenv("ENABLE_CLOUD_TRACE", "false").lower() == "true"
     want_console = os.getenv("OTEL_CONSOLE_EXPORT", "false").lower() == "true"
     if not (want_cloud or want_console):
@@ -210,18 +296,31 @@ def setup_tracing() -> str:
     except ImportError:
         log_event("tracing_unavailable", reason="opentelemetry-sdk not installed")
         return "unavailable"
+    if redacting:
+        try:
+            pii.redacting_exporter_class()  # fail fast (no tracing) rather than export raw spans
+        except Exception as exc:  # noqa: BLE001
+            log_event("tracing_unavailable", reason=f"PII-redacting exporter unavailable: {exc!r}")
+            return "unavailable"
+
+    def _exporter(inner: Any) -> Any:
+        if not redacting:
+            return inner
+        return pii.make_redacting_exporter(
+            inner, on_redact=lambda n: METRICS.inc("pii.redactions.spans", n))
+
     provider = TracerProvider()
     mode = "console"
     if want_cloud:
         try:
             from opentelemetry.exporter.cloud_trace import CloudTraceSpanExporter
 
-            provider.add_span_processor(BatchSpanProcessor(CloudTraceSpanExporter()))
+            provider.add_span_processor(BatchSpanProcessor(_exporter(CloudTraceSpanExporter())))
             mode = "cloud_trace"
         except ImportError:
             log_event("tracing_unavailable", reason="pip install '.[tracing]' for Cloud Trace")
     if want_console or mode != "cloud_trace":
-        provider.add_span_processor(BatchSpanProcessor(ConsoleSpanExporter()))
+        provider.add_span_processor(BatchSpanProcessor(_exporter(ConsoleSpanExporter())))
     trace.set_tracer_provider(provider)
-    log_event("tracing_enabled", mode=mode)
+    log_event("tracing_enabled", mode=mode, pii_redaction=redacting)
     return mode

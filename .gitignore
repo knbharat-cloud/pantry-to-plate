@@ -27,3 +27,10 @@ venv/
 
 # Eval output
 eval_report.json
+
+# Terraform (deploy/terraform)
+.terraform/
+*.tfstate*
+*.tfplan
+crash.log
+backend.tf

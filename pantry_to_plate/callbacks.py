@@ -1,16 +1,23 @@
-"""ADK callbacks: guardrails composed with tracing.
+"""ADK callbacks: guardrails, context management, PII scrubbing and routing composed with tracing.
 
 Guardrails
 * ``input_guardrail`` (before_model, coordinator only): blocks prompt-injection attempts and
   clearly off-topic requests before they reach the model.
 * ``tool_guardrail`` (before_tool, all agents): validates arguments and enforces a per-turn
   tool-call budget so a confused loop cannot run away.
+
+Every model call also goes through ``_prepare_request``: a sliding-window trim of the history
+(context.py) and PII scrubbing of the text sent to the model (pii.py). The planner additionally
+gets dynamic model routing (routing.py), and every agent falls back to the balanced model when a
+routed model fails (``on_model_error``).
 """
 
 import re
 from typing import Any, Optional
 
+from . import context as ctx_mgmt
 from . import observability as obs
+from . import routing
 
 MAX_TOOL_CALLS_PER_TURN = 40
 TOOL_CALLS_KEY = "temp:tool_calls_this_turn"
@@ -146,14 +153,36 @@ async def coordinator_after_agent(callback_context: Any) -> None:
         obs.log_event("memory_save_failed", error=str(exc))
 
 
+def _prepare_request(callback_context: Any, llm_request: Any) -> None:
+    """Context hygiene applied to every model call: trim history, then scrub PII."""
+    ctx_mgmt.sliding_window(callback_context, llm_request)
+    obs.trace_before_model_scrub(callback_context, llm_request)
+
+
 def before_model(callback_context: Any, llm_request: Any) -> Optional[Any]:
     obs.trace_before_model(callback_context, llm_request)
+    _prepare_request(callback_context, llm_request)
+    return None
+
+
+def planner_before_model(callback_context: Any, llm_request: Any) -> Optional[Any]:
+    """Planner: standard preparation plus dynamic model routing (escalation on retries)."""
+    before_model(callback_context, llm_request)
+    routing.route_planner_model(callback_context, llm_request)
     return None
 
 
 def coordinator_before_model(callback_context: Any, llm_request: Any) -> Optional[Any]:
     obs.trace_before_model(callback_context, llm_request)
-    return input_guardrail(callback_context, llm_request)
+    refusal = input_guardrail(callback_context, llm_request)
+    if refusal is not None:
+        return refusal
+    _prepare_request(callback_context, llm_request)
+    return None
+
+
+# Model resilience: retry a failed call once on the balanced tier (see routing.py).
+on_model_error = routing.model_fallback_on_error
 
 
 def after_model(callback_context: Any, llm_response: Any) -> None:

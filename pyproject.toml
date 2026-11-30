@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pantry-to-plate"
+version = "0.1.0"
+description = "A Google ADK multi-agent concierge that plans meals and builds grocery lists from your pantry."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "knbharat" }]
+requires-python = ">=3.10"
+dependencies = [
+    "google-adk>=1.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+]
+tracing = [
+    "opentelemetry-exporter-gcp-trace>=1.6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["pantry_to_plate*"]
+
+[tool.setuptools.package-data]
+pantry_to_plate = ["data/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [".venv", ".adk"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501"]  # long docstrings/prompts are fine; formatter handles code
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "live: requires GOOGLE_API_KEY and calls Gemini",
+]

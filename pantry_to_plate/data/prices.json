@@ -1,0 +1,242 @@
+{
+  "chicken breast": {
+    "unit": "g",
+    "price_per_unit": 0.011,
+    "aisle": "meat & seafood"
+  },
+  "ground beef": {
+    "unit": "g",
+    "price_per_unit": 0.01,
+    "aisle": "meat & seafood"
+  },
+  "salmon fillet": {
+    "unit": "g",
+    "price_per_unit": 0.024,
+    "aisle": "meat & seafood"
+  },
+  "shrimp": {
+    "unit": "g",
+    "price_per_unit": 0.022,
+    "aisle": "meat & seafood"
+  },
+  "tofu": {
+    "unit": "g",
+    "price_per_unit": 0.006,
+    "aisle": "refrigerated"
+  },
+  "eggs": {
+    "unit": "pcs",
+    "price_per_unit": 0.3,
+    "aisle": "dairy & eggs"
+  },
+  "milk": {
+    "unit": "ml",
+    "price_per_unit": 0.0012,
+    "aisle": "dairy & eggs"
+  },
+  "cheddar cheese": {
+    "unit": "g",
+    "price_per_unit": 0.012,
+    "aisle": "dairy & eggs"
+  },
+  "parmesan": {
+    "unit": "g",
+    "price_per_unit": 0.025,
+    "aisle": "dairy & eggs"
+  },
+  "greek yogurt": {
+    "unit": "g",
+    "price_per_unit": 0.005,
+    "aisle": "dairy & eggs"
+  },
+  "butter": {
+    "unit": "g",
+    "price_per_unit": 0.01,
+    "aisle": "dairy & eggs"
+  },
+  "spaghetti": {
+    "unit": "g",
+    "price_per_unit": 0.003,
+    "aisle": "pantry"
+  },
+  "rice": {
+    "unit": "g",
+    "price_per_unit": 0.002,
+    "aisle": "pantry"
+  },
+  "quinoa": {
+    "unit": "g",
+    "price_per_unit": 0.008,
+    "aisle": "pantry"
+  },
+  "rolled oats": {
+    "unit": "g",
+    "price_per_unit": 0.003,
+    "aisle": "pantry"
+  },
+  "flour tortillas": {
+    "unit": "pcs",
+    "price_per_unit": 0.4,
+    "aisle": "bakery"
+  },
+  "corn tortillas": {
+    "unit": "pcs",
+    "price_per_unit": 0.15,
+    "aisle": "bakery"
+  },
+  "whole wheat bread": {
+    "unit": "pcs",
+    "price_per_unit": 0.25,
+    "aisle": "bakery"
+  },
+  "black beans": {
+    "unit": "g",
+    "price_per_unit": 0.003,
+    "aisle": "pantry"
+  },
+  "chickpeas": {
+    "unit": "g",
+    "price_per_unit": 0.003,
+    "aisle": "pantry"
+  },
+  "red lentils": {
+    "unit": "g",
+    "price_per_unit": 0.004,
+    "aisle": "pantry"
+  },
+  "canned tomatoes": {
+    "unit": "g",
+    "price_per_unit": 0.003,
+    "aisle": "pantry"
+  },
+  "coconut milk": {
+    "unit": "ml",
+    "price_per_unit": 0.006,
+    "aisle": "pantry"
+  },
+  "peanut butter": {
+    "unit": "g",
+    "price_per_unit": 0.008,
+    "aisle": "pantry"
+  },
+  "soy sauce": {
+    "unit": "ml",
+    "price_per_unit": 0.01,
+    "aisle": "pantry"
+  },
+  "olive oil": {
+    "unit": "ml",
+    "price_per_unit": 0.012,
+    "aisle": "pantry"
+  },
+  "curry powder": {
+    "unit": "g",
+    "price_per_unit": 0.04,
+    "aisle": "spices"
+  },
+  "cumin": {
+    "unit": "g",
+    "price_per_unit": 0.05,
+    "aisle": "spices"
+  },
+  "garlic": {
+    "unit": "pcs",
+    "price_per_unit": 0.15,
+    "aisle": "produce"
+  },
+  "onion": {
+    "unit": "pcs",
+    "price_per_unit": 0.6,
+    "aisle": "produce"
+  },
+  "bell pepper": {
+    "unit": "pcs",
+    "price_per_unit": 1.0,
+    "aisle": "produce"
+  },
+  "broccoli": {
+    "unit": "g",
+    "price_per_unit": 0.005,
+    "aisle": "produce"
+  },
+  "spinach": {
+    "unit": "g",
+    "price_per_unit": 0.01,
+    "aisle": "produce"
+  },
+  "carrot": {
+    "unit": "pcs",
+    "price_per_unit": 0.25,
+    "aisle": "produce"
+  },
+  "zucchini": {
+    "unit": "pcs",
+    "price_per_unit": 0.9,
+    "aisle": "produce"
+  },
+  "sweet potato": {
+    "unit": "pcs",
+    "price_per_unit": 1.1,
+    "aisle": "produce"
+  },
+  "potato": {
+    "unit": "pcs",
+    "price_per_unit": 0.5,
+    "aisle": "produce"
+  },
+  "tomato": {
+    "unit": "pcs",
+    "price_per_unit": 0.7,
+    "aisle": "produce"
+  },
+  "avocado": {
+    "unit": "pcs",
+    "price_per_unit": 1.25,
+    "aisle": "produce"
+  },
+  "lime": {
+    "unit": "pcs",
+    "price_per_unit": 0.35,
+    "aisle": "produce"
+  },
+  "lemon": {
+    "unit": "pcs",
+    "price_per_unit": 0.5,
+    "aisle": "produce"
+  },
+  "banana": {
+    "unit": "pcs",
+    "price_per_unit": 0.25,
+    "aisle": "produce"
+  },
+  "berries": {
+    "unit": "g",
+    "price_per_unit": 0.012,
+    "aisle": "produce"
+  },
+  "cucumber": {
+    "unit": "pcs",
+    "price_per_unit": 0.8,
+    "aisle": "produce"
+  },
+  "mushrooms": {
+    "unit": "g",
+    "price_per_unit": 0.009,
+    "aisle": "produce"
+  },
+  "ginger": {
+    "unit": "g",
+    "price_per_unit": 0.01,
+    "aisle": "produce"
+  },
+  "almonds": {
+    "unit": "g",
+    "price_per_unit": 0.02,
+    "aisle": "pantry"
+  },
+  "frozen peas": {
+    "unit": "g",
+    "price_per_unit": 0.004,
+    "aisle": "frozen"
+  }
+}

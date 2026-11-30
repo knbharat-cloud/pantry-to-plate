@@ -1,0 +1,34 @@
+{
+  "rice": {
+    "qty": 1000,
+    "unit": "g"
+  },
+  "olive oil": {
+    "qty": 500,
+    "unit": "ml"
+  },
+  "garlic": {
+    "qty": 6,
+    "unit": "pcs"
+  },
+  "onion": {
+    "qty": 2,
+    "unit": "pcs"
+  },
+  "soy sauce": {
+    "qty": 250,
+    "unit": "ml"
+  },
+  "cumin": {
+    "qty": 40,
+    "unit": "g"
+  },
+  "eggs": {
+    "qty": 6,
+    "unit": "pcs"
+  },
+  "spaghetti": {
+    "qty": 500,
+    "unit": "g"
+  }
+}

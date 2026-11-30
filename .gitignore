@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments & secrets
+.env
+.venv/
+venv/
+
+# Local state
+*.db
+*.sqlite
+.adk/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Eval output
+eval_report.json

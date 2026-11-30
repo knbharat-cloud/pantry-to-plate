@@ -1,0 +1,1350 @@
+[
+  {
+    "id": "r001",
+    "name": "Garlic Butter Chicken & Broccoli",
+    "cuisine": "american",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "gluten_free"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "servings": 2,
+    "prep_minutes": 25,
+    "calories_per_serving": 520,
+    "protein_g_per_serving": 42,
+    "ingredients": [
+      {
+        "item": "chicken breast",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "broccoli",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "butter",
+        "qty": 20,
+        "unit": "g"
+      },
+      {
+        "item": "garlic",
+        "qty": 3,
+        "unit": "pcs"
+      },
+      {
+        "item": "rice",
+        "qty": 150,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r002",
+    "name": "Spaghetti Bolognese",
+    "cuisine": "italian",
+    "meal_type": "dinner",
+    "diet_tags": [],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "servings": 2,
+    "prep_minutes": 35,
+    "calories_per_serving": 680,
+    "protein_g_per_serving": 35,
+    "ingredients": [
+      {
+        "item": "spaghetti",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "ground beef",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "canned tomatoes",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "parmesan",
+        "qty": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r003",
+    "name": "Chickpea Coconut Curry",
+    "cuisine": "indian",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian",
+      "vegan",
+      "gluten_free"
+    ],
+    "allergens": [],
+    "servings": 2,
+    "prep_minutes": 30,
+    "calories_per_serving": 540,
+    "protein_g_per_serving": 16,
+    "ingredients": [
+      {
+        "item": "chickpeas",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "coconut milk",
+        "qty": 400,
+        "unit": "ml"
+      },
+      {
+        "item": "curry powder",
+        "qty": 10,
+        "unit": "g"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "spinach",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 150,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r004",
+    "name": "Black Bean Tacos",
+    "cuisine": "mexican",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian",
+      "vegan",
+      "gluten_free"
+    ],
+    "allergens": [],
+    "servings": 2,
+    "prep_minutes": 20,
+    "calories_per_serving": 480,
+    "protein_g_per_serving": 18,
+    "ingredients": [
+      {
+        "item": "black beans",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "corn tortillas",
+        "qty": 6,
+        "unit": "pcs"
+      },
+      {
+        "item": "avocado",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "lime",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "tomato",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "cumin",
+        "qty": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r005",
+    "name": "Lemon Herb Salmon & Potatoes",
+    "cuisine": "mediterranean",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "gluten_free"
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "servings": 2,
+    "prep_minutes": 30,
+    "calories_per_serving": 590,
+    "protein_g_per_serving": 38,
+    "ingredients": [
+      {
+        "item": "salmon fillet",
+        "qty": 350,
+        "unit": "g"
+      },
+      {
+        "item": "potato",
+        "qty": 3,
+        "unit": "pcs"
+      },
+      {
+        "item": "lemon",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "olive oil",
+        "qty": 20,
+        "unit": "ml"
+      },
+      {
+        "item": "spinach",
+        "qty": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r006",
+    "name": "Tofu Veggie Stir-Fry",
+    "cuisine": "asian",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "servings": 2,
+    "prep_minutes": 20,
+    "calories_per_serving": 450,
+    "protein_g_per_serving": 24,
+    "ingredients": [
+      {
+        "item": "tofu",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "broccoli",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "bell pepper",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "soy sauce",
+        "qty": 30,
+        "unit": "ml"
+      },
+      {
+        "item": "ginger",
+        "qty": 10,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 150,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r007",
+    "name": "Red Lentil Dal",
+    "cuisine": "indian",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian",
+      "vegan",
+      "gluten_free"
+    ],
+    "allergens": [],
+    "servings": 2,
+    "prep_minutes": 30,
+    "calories_per_serving": 430,
+    "protein_g_per_serving": 22,
+    "ingredients": [
+      {
+        "item": "red lentils",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "canned tomatoes",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "curry powder",
+        "qty": 8,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 150,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r008",
+    "name": "Shrimp Fried Rice",
+    "cuisine": "asian",
+    "meal_type": "dinner",
+    "diet_tags": [],
+    "allergens": [
+      "egg",
+      "shellfish",
+      "soy"
+    ],
+    "servings": 2,
+    "prep_minutes": 20,
+    "calories_per_serving": 560,
+    "protein_g_per_serving": 30,
+    "ingredients": [
+      {
+        "item": "shrimp",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "eggs",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "frozen peas",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "carrot",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "soy sauce",
+        "qty": 30,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "id": "r009",
+    "name": "Beef & Veggie Burrito Bowls",
+    "cuisine": "mexican",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "gluten_free"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "servings": 2,
+    "prep_minutes": 25,
+    "calories_per_serving": 650,
+    "protein_g_per_serving": 36,
+    "ingredients": [
+      {
+        "item": "ground beef",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "black beans",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "bell pepper",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "cheddar cheese",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "lime",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "id": "r010",
+    "name": "Mushroom Spinach Risotto",
+    "cuisine": "italian",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian",
+      "gluten_free"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "servings": 2,
+    "prep_minutes": 40,
+    "calories_per_serving": 560,
+    "protein_g_per_serving": 16,
+    "ingredients": [
+      {
+        "item": "rice",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "mushrooms",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "spinach",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "parmesan",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "butter",
+        "qty": 20,
+        "unit": "g"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "id": "r011",
+    "name": "Sheet-Pan Chicken Fajitas",
+    "cuisine": "mexican",
+    "meal_type": "dinner",
+    "diet_tags": [],
+    "allergens": [
+      "gluten"
+    ],
+    "servings": 2,
+    "prep_minutes": 30,
+    "calories_per_serving": 580,
+    "protein_g_per_serving": 40,
+    "ingredients": [
+      {
+        "item": "chicken breast",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "bell pepper",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "flour tortillas",
+        "qty": 6,
+        "unit": "pcs"
+      },
+      {
+        "item": "lime",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "cumin",
+        "qty": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r012",
+    "name": "Sweet Potato & Black Bean Chili",
+    "cuisine": "american",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian",
+      "vegan",
+      "gluten_free"
+    ],
+    "allergens": [],
+    "servings": 2,
+    "prep_minutes": 40,
+    "calories_per_serving": 470,
+    "protein_g_per_serving": 17,
+    "ingredients": [
+      {
+        "item": "sweet potato",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "black beans",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "canned tomatoes",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "cumin",
+        "qty": 5,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r013",
+    "name": "Peanut Noodle Salad",
+    "cuisine": "asian",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "allergens": [
+      "gluten",
+      "peanut",
+      "soy"
+    ],
+    "servings": 2,
+    "prep_minutes": 20,
+    "calories_per_serving": 610,
+    "protein_g_per_serving": 20,
+    "ingredients": [
+      {
+        "item": "spaghetti",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "peanut butter",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "soy sauce",
+        "qty": 20,
+        "unit": "ml"
+      },
+      {
+        "item": "carrot",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "cucumber",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "lime",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "id": "r014",
+    "name": "Zucchini Pasta Primavera",
+    "cuisine": "italian",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "servings": 2,
+    "prep_minutes": 25,
+    "calories_per_serving": 520,
+    "protein_g_per_serving": 18,
+    "ingredients": [
+      {
+        "item": "spaghetti",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "zucchini",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "tomato",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "olive oil",
+        "qty": 20,
+        "unit": "ml"
+      },
+      {
+        "item": "parmesan",
+        "qty": 20,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r015",
+    "name": "Quinoa Chickpea Power Bowl",
+    "cuisine": "mediterranean",
+    "meal_type": "lunch",
+    "diet_tags": [
+      "vegetarian",
+      "vegan",
+      "gluten_free"
+    ],
+    "allergens": [],
+    "servings": 2,
+    "prep_minutes": 20,
+    "calories_per_serving": 500,
+    "protein_g_per_serving": 19,
+    "ingredients": [
+      {
+        "item": "quinoa",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "chickpeas",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "cucumber",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "tomato",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "lemon",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "olive oil",
+        "qty": 15,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "id": "r016",
+    "name": "Chicken Avocado Wrap",
+    "cuisine": "american",
+    "meal_type": "lunch",
+    "diet_tags": [],
+    "allergens": [
+      "gluten"
+    ],
+    "servings": 2,
+    "prep_minutes": 10,
+    "calories_per_serving": 520,
+    "protein_g_per_serving": 34,
+    "ingredients": [
+      {
+        "item": "chicken breast",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "flour tortillas",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "avocado",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "spinach",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "tomato",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "id": "r017",
+    "name": "Egg Fried Quinoa",
+    "cuisine": "asian",
+    "meal_type": "lunch",
+    "diet_tags": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "egg",
+      "soy"
+    ],
+    "servings": 2,
+    "prep_minutes": 15,
+    "calories_per_serving": 430,
+    "protein_g_per_serving": 18,
+    "ingredients": [
+      {
+        "item": "quinoa",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "eggs",
+        "qty": 3,
+        "unit": "pcs"
+      },
+      {
+        "item": "frozen peas",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "soy sauce",
+        "qty": 20,
+        "unit": "ml"
+      },
+      {
+        "item": "carrot",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "id": "r018",
+    "name": "Tomato Lentil Soup",
+    "cuisine": "mediterranean",
+    "meal_type": "lunch",
+    "diet_tags": [
+      "vegetarian",
+      "vegan",
+      "gluten_free"
+    ],
+    "allergens": [],
+    "servings": 2,
+    "prep_minutes": 30,
+    "calories_per_serving": 360,
+    "protein_g_per_serving": 18,
+    "ingredients": [
+      {
+        "item": "red lentils",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "canned tomatoes",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "carrot",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "onion",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "cumin",
+        "qty": 3,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r019",
+    "name": "Smashed Chickpea Sandwich",
+    "cuisine": "american",
+    "meal_type": "lunch",
+    "diet_tags": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "dairy",
+      "gluten"
+    ],
+    "servings": 2,
+    "prep_minutes": 10,
+    "calories_per_serving": 450,
+    "protein_g_per_serving": 17,
+    "ingredients": [
+      {
+        "item": "chickpeas",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "greek yogurt",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "whole wheat bread",
+        "qty": 4,
+        "unit": "pcs"
+      },
+      {
+        "item": "cucumber",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "lemon",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "id": "r020",
+    "name": "Salmon Rice Bowl",
+    "cuisine": "asian",
+    "meal_type": "lunch",
+    "diet_tags": [],
+    "allergens": [
+      "fish",
+      "soy"
+    ],
+    "servings": 2,
+    "prep_minutes": 15,
+    "calories_per_serving": 560,
+    "protein_g_per_serving": 33,
+    "ingredients": [
+      {
+        "item": "salmon fillet",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "avocado",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "cucumber",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "soy sauce",
+        "qty": 20,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "id": "r021",
+    "name": "Overnight Oats with Berries",
+    "cuisine": "american",
+    "meal_type": "breakfast",
+    "diet_tags": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "servings": 2,
+    "prep_minutes": 5,
+    "calories_per_serving": 380,
+    "protein_g_per_serving": 15,
+    "ingredients": [
+      {
+        "item": "rolled oats",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "milk",
+        "qty": 300,
+        "unit": "ml"
+      },
+      {
+        "item": "greek yogurt",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "berries",
+        "qty": 150,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r022",
+    "name": "Spinach Mushroom Omelette",
+    "cuisine": "french",
+    "meal_type": "breakfast",
+    "diet_tags": [
+      "vegetarian",
+      "gluten_free"
+    ],
+    "allergens": [
+      "dairy",
+      "egg"
+    ],
+    "servings": 2,
+    "prep_minutes": 10,
+    "calories_per_serving": 320,
+    "protein_g_per_serving": 22,
+    "ingredients": [
+      {
+        "item": "eggs",
+        "qty": 4,
+        "unit": "pcs"
+      },
+      {
+        "item": "spinach",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "mushrooms",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "cheddar cheese",
+        "qty": 30,
+        "unit": "g"
+      },
+      {
+        "item": "butter",
+        "qty": 10,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r023",
+    "name": "Banana Peanut Butter Toast",
+    "cuisine": "american",
+    "meal_type": "breakfast",
+    "diet_tags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "allergens": [
+      "gluten",
+      "peanut"
+    ],
+    "servings": 2,
+    "prep_minutes": 5,
+    "calories_per_serving": 410,
+    "protein_g_per_serving": 13,
+    "ingredients": [
+      {
+        "item": "whole wheat bread",
+        "qty": 4,
+        "unit": "pcs"
+      },
+      {
+        "item": "peanut butter",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "banana",
+        "qty": 2,
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "id": "r024",
+    "name": "Avocado Toast & Eggs",
+    "cuisine": "american",
+    "meal_type": "breakfast",
+    "diet_tags": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "egg",
+      "gluten"
+    ],
+    "servings": 2,
+    "prep_minutes": 10,
+    "calories_per_serving": 430,
+    "protein_g_per_serving": 19,
+    "ingredients": [
+      {
+        "item": "whole wheat bread",
+        "qty": 4,
+        "unit": "pcs"
+      },
+      {
+        "item": "avocado",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "eggs",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "lime",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "id": "r025",
+    "name": "Breakfast Burritos",
+    "cuisine": "mexican",
+    "meal_type": "breakfast",
+    "diet_tags": [
+      "vegetarian"
+    ],
+    "allergens": [
+      "dairy",
+      "egg",
+      "gluten"
+    ],
+    "servings": 2,
+    "prep_minutes": 15,
+    "calories_per_serving": 520,
+    "protein_g_per_serving": 24,
+    "ingredients": [
+      {
+        "item": "flour tortillas",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "eggs",
+        "qty": 4,
+        "unit": "pcs"
+      },
+      {
+        "item": "black beans",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "cheddar cheese",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "tomato",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ]
+  },
+  {
+    "id": "r026",
+    "name": "Almond Berry Yogurt Parfait",
+    "cuisine": "american",
+    "meal_type": "breakfast",
+    "diet_tags": [
+      "vegetarian",
+      "gluten_free"
+    ],
+    "allergens": [
+      "dairy",
+      "tree nut"
+    ],
+    "servings": 2,
+    "prep_minutes": 5,
+    "calories_per_serving": 350,
+    "protein_g_per_serving": 20,
+    "ingredients": [
+      {
+        "item": "greek yogurt",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "berries",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "almonds",
+        "qty": 30,
+        "unit": "g"
+      },
+      {
+        "item": "rolled oats",
+        "qty": 40,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r027",
+    "name": "Coconut Veggie Curry with Tofu",
+    "cuisine": "thai",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian",
+      "vegan",
+      "gluten_free"
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "servings": 2,
+    "prep_minutes": 30,
+    "calories_per_serving": 560,
+    "protein_g_per_serving": 22,
+    "ingredients": [
+      {
+        "item": "tofu",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "coconut milk",
+        "qty": 400,
+        "unit": "ml"
+      },
+      {
+        "item": "bell pepper",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "zucchini",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "curry powder",
+        "qty": 10,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 150,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r028",
+    "name": "Stuffed Sweet Potatoes",
+    "cuisine": "american",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "vegetarian",
+      "gluten_free"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "servings": 2,
+    "prep_minutes": 45,
+    "calories_per_serving": 490,
+    "protein_g_per_serving": 18,
+    "ingredients": [
+      {
+        "item": "sweet potato",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "black beans",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "greek yogurt",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "cheddar cheese",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "spinach",
+        "qty": 50,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r029",
+    "name": "Chicken Lemon Orzo-style Rice",
+    "cuisine": "mediterranean",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "gluten_free"
+    ],
+    "allergens": [],
+    "servings": 2,
+    "prep_minutes": 35,
+    "calories_per_serving": 560,
+    "protein_g_per_serving": 40,
+    "ingredients": [
+      {
+        "item": "chicken breast",
+        "qty": 350,
+        "unit": "g"
+      },
+      {
+        "item": "rice",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "lemon",
+        "qty": 1,
+        "unit": "pcs"
+      },
+      {
+        "item": "spinach",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "garlic",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "olive oil",
+        "qty": 15,
+        "unit": "ml"
+      }
+    ]
+  },
+  {
+    "id": "r030",
+    "name": "Garlic Shrimp & Zucchini",
+    "cuisine": "mediterranean",
+    "meal_type": "dinner",
+    "diet_tags": [
+      "gluten_free"
+    ],
+    "allergens": [
+      "dairy",
+      "shellfish"
+    ],
+    "servings": 2,
+    "prep_minutes": 20,
+    "calories_per_serving": 410,
+    "protein_g_per_serving": 34,
+    "ingredients": [
+      {
+        "item": "shrimp",
+        "qty": 350,
+        "unit": "g"
+      },
+      {
+        "item": "zucchini",
+        "qty": 2,
+        "unit": "pcs"
+      },
+      {
+        "item": "garlic",
+        "qty": 4,
+        "unit": "pcs"
+      },
+      {
+        "item": "butter",
+        "qty": 20,
+        "unit": "g"
+      },
+      {
+        "item": "lemon",
+        "qty": 1,
+        "unit": "pcs"
+      }
+    ]
+  }
+]
